@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday Deal Finder — 24 real deals checked 28 Nov 2026</title>
+<meta name="description" content="A finder for real Black Friday and Cyber Monday 2026 deals: every price checked on 28 Nov 2026 at the named store, with sale price, usual price, discount and a verdict on whether it is really a deal.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Black Friday &middot; Cyber Monday 2026</p>
+    <h1>Black Friday <span>Deal Finder</span></h1>
+    <p class="sub">Real deals, checked by hand. Every price below was read on <strong>28 Nov 2026</strong> at the named store or in a deals roundup naming that store &mdash; sale price, usual price, discount, and a verdict on whether it is really a deal.</p>
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-deals">&ndash;</span><span class="lbl">deals</span></div>
+      <div class="stat"><span class="num" id="stat-stores">&ndash;</span><span class="lbl">stores</span></div>
+      <div class="stat"><span class="num" id="stat-max">&ndash;</span><span class="lbl">biggest cut</span></div>
+      <div class="stat"><span class="num" id="stat-save">&ndash;</span><span class="lbl">total savings</span></div>
+      <div class="stat"><span class="num" id="stat-real">&ndash;</span><span class="lbl">real deals</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Search and filter deals">
+    <div class="toolbar-row">
+      <input id="search" type="search" placeholder="Search deals&hellip; try &ldquo;headphones&rdquo;, &ldquo;TV&rdquo;, &ldquo;Switch&rdquo;" aria-label="Search deals" autocomplete="off">
+      <select id="store-filter" aria-label="Filter by store">
+        <option value="All">All stores</option>
+        <option>Amazon</option>
+        <option>Best Buy</option>
+        <option>Dell</option>
+        <option>Target</option>
+        <option>Walmart</option>
+      </select>
+      <select id="discount-filter" aria-label="Filter by minimum discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+      <select id="sort" aria-label="Sort deals">
+        <option value="discount">Biggest discount first</option>
+        <option value="saving">Biggest saving first</option>
+        <option value="priceAsc">Lowest price first</option>
+        <option value="priceDesc">Highest price first</option>
+      </select>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <div id="cat-chips" class="chips" role="group" aria-label="Filter by category"></div>
+    <p id="count-line" class="count" aria-live="polite"></p>
+  </section>
+
+  <section id="grid" class="grid" aria-label="Deals"></section>
+
+  <p id="empty" class="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount.</p>
+
+  <section class="how">
+    <h2>How to read a deal here</h2>
+    <ul class="verdict-key">
+      <li><span class="verdict real">REAL DEAL</span> 40% off or more, or $500+ saved &mdash; a standout price, verified at the store today.</li>
+      <li><span class="verdict strong">STRONG PRICE</span> 20&ndash;39% off &mdash; a genuinely good price.</li>
+      <li><span class="verdict routine">ROUTINE SALE</span> Under 20% off &mdash; a real cut, but a modest one. Worth it only if you were buying anyway.</li>
+    </ul>
+    <p>Each card shows where the price was read and when. A store link opens the product at that store. Prices move fast during Black Friday week &mdash; always confirm the price at the store before you buy. All prices in USD.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Black Friday Deal Finder &mdash; 24 deals, prices checked 28 Nov 2026. Deal data lives in this site&rsquo;s own files; the page makes no network requests. Store names belong to their owners.</p>
+</footer>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Deal details">
+  <div class="modal-card">
+    <button id="modal-close" type="button" aria-label="Close details">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
